@@ -1,0 +1,19 @@
+{
+  "name": "Odessa Baby Tracker",
+  "short_name": "Odessa",
+  "description": "Material-styled baby care tracker for Miguel and Tracy.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7fbf1",
+  "theme_color": "#3b6939",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
