@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3B6939" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Odessa Baby Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" rel="stylesheet" />
+  <style>
+    :root {
+      --md-sys-color-primary: #3b6939;
+      --md-sys-color-on-primary: #ffffff;
+      --md-sys-color-primary-container: #bcf0b4;
+      --md-sys-color-on-primary-container: #002204;
+      --md-sys-color-secondary: #52634f;
+      --md-sys-color-on-secondary: #ffffff;
+      --md-sys-color-secondary-container: #d5e8cf;
+      --md-sys-color-on-secondary-container: #101f10;
+      --md-sys-color-tertiary: #38656a;
+      --md-sys-color-tertiary-container: #bcebf0;
+      --md-sys-color-on-tertiary-container: #002023;
+      --md-sys-color-surface: #f7fbf1;
+      --md-sys-color-surface-container-low: #f1f5ec;
+      --md-sys-color-surface-container: #ebefe6;
+      --md-sys-color-surface-container-high: #e5eae0;
+      --md-sys-color-on-surface: #181d17;
+      --md-sys-color-on-surface-variant: #424940;
+      --md-sys-color-outline: #72796f;
+      --md-sys-color-outline-variant: #c2c9bd;
+      --md-sys-color-error: #ba1a1a;
+      --md-sys-color-error-container: #ffdad6;
+      --md-sys-color-on-error-container: #410002;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 9999px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --md-sys-color-primary: #a1d39a;
+      --md-sys-color-on-primary: #0a390f;
+      --md-sys-color-primary-container: #235024;
+      --md-sys-color-on-primary-container: #bcf0b4;
+      --md-sys-color-secondary: #b9ccb4;
+      --md-sys-color-on-secondary: #253423;
+      --md-sys-color-secondary-container: #3b4b39;
+      --md-sys-color-on-secondary-container: #d5e8cf;
+      --md-sys-color-tertiary: #a0cfd4;
+      --md-sys-color-tertiary-container: #1f4d52;
+      --md-sys-color-on-tertiary-container: #bcebf0;
+      --md-sys-color-surface: #10140f;
+      --md-sys-color-surface-container-low: #181d17;
+      --md-sys-color-surface-container: #1c211b;
+      --md-sys-color-surface-container-high: #272b25;
+      --md-sys-color-on-surface: #e0e4db;
+      --md-sys-color-on-surface-variant: #c2c9bd;
+      --md-sys-color-outline: #8c9388;
+      --md-sys-color-outline-variant: #424940;
+      --md-sys-color-error: #ffb4ab;
+      --md-sys-color-error-container: #93000a;
+      --md-sys-color-on-error-container: #ffdad6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      padding-bottom: 92px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    /* Top App Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--md-sys-color-surface);
+      padding: 14px 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-title h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-title span {
+      font-size: 0.75rem;
+      color: var(--md-sys-color-on-surface-variant);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Segmented Caregiver Switch */
+    .caregiver-toggle {
+      display: flex;
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .caregiver-btn {
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .caregiver-btn.active {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .sync-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2e7d32;
+    }
+
+    .sync-dot.offline { background: #ef6c00; }
+    .sync-dot.unconfigured { background: var(--md-sys-color-error); }
+
+    /* Main Container */
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Status Banner */
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .status-pill {
+      background: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--radius-md);
+      padding: 10px 10px;
+      text-align: center;
+    }
+
+    .status-pill .label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .status-pill .val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--md-sys-color-primary);
+    }
+
+    /* Active Timer Card */
+    .active-timers {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .timer-banner {
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timer-info h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .timer-info p {
+      margin: 2px 0 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stop-btn {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Section Heading */
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--md-sys-color-on-surface-variant);
+      margin: 18px 0 10px;
+    }
+
+    /* Action Grid */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .action-card {
+      background: var(--md-sys-color-surface-container);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+    }
+
+    .action-card:active {
+      transform: scale(0.97);
+    }
+
+    .action-card.primary-tint {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-color: transparent;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--md-sys-color-surface);
+      color: var(--md-sys-color-primary);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .action-card h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .action-card p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    /* Timeline & Summary Cards */
+    .list-card {
+      background: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .list-left {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .list-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .list-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .list-sub {
+      font-size: 0.82rem;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .list-time {
+      text-align: right;
+      font-size: 0.78rem;
+      color: var(--md-sys-color-on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .who-tag {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-weight: 600;
+      font-size: 0.7rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--md-sys-color-surface-container);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    .stat-box .num {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+    }
+
+    .stat-box .lbl {
+      font-size: 0.8rem;
+      color: var(--md-sys-color-on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 76px;
+      background: var(--md-sys-color-surface-container);
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 25;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 18px;
+    }
+
+    .nav-pill {
+      padding: 4px 18px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-item.active {
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .nav-item.active .nav-pill {
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    /* Bottom Sheet Modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open { display: flex; }
+
+    .bottom-sheet {
+      background: var(--md-sys-color-surface);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 28px 28px 0 0;
+      padding: 12px 20px 28px;
+      box-shadow: var(--shadow-md);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--md-sys-color-outline-variant);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .sheet-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    /* Chips & Inputs */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      border: 1px solid var(--md-sys-color-outline);
+      background: transparent;
+      color: var(--md-sys-color-on-surface);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.selected {
+      background: var(--md-sys-color-secondary-container);
+      border-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-surface-variant);
+      margin: 12px 0 6px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="datetime-local"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      background: var(--md-sys-color-surface-container-low);
+      color: var(--md-sys-color-on-surface);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .unit-switch {
+      display: flex;
+      background: var(--md-sys-color-surface-container-high);
+      border-radius: 12px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .unit-btn {
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .unit-btn.active {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .primary-cta {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .secondary-cta {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--md-sys-color-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-pills {
+      display: flex;
+      background: var(--md-sys-color-surface-container);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+
+    .tab-pill {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-on-surface-variant);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .tab-pill.active {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--md-sys-color-on-surface);
+      color: var(--md-sys-color-surface);
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .banner-warn {
+      background: var(--md-sys-color-error-container);
+      color: var(--md-sys-color-on-error-container);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">
+        <span class="material-symbols-rounded">child_care</span>
+      </div>
+      <div class="brand-title">
+        <h1>Odessa Tracker</h1>
+        <span id="syncStatusText">Ready to log</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="caregiver-toggle" role="group" aria-label="Caregiver">
+        <button class="caregiver-btn active" id="cg-Miguel" onclick="setCaregiver('Miguel')">Miguel</button>
+        <button class="caregiver-btn" id="cg-Tracy" onclick="setCaregiver('Tracy')">Tracy</button>
+      </div>
+      <button class="icon-btn" onclick="toggleTheme()" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+        <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
+      </button>
+      <button class="icon-btn" onclick="openSheet('settings')" title="Google Sheet Settings" aria-label="Settings">
+        <span class="material-symbols-rounded">settings</span>
+        <span class="sync-dot unconfigured" id="syncDot"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: LOG -->
+    <section id="view-log" class="view active">
+      <div id="setupBanner" class="banner-warn" style="display:none;">
+        <span>Connect your Google Apps Script URL to sync to Drive.</span>
+        <button class="chip" style="padding:6px 12px; border-color:currentColor;" onclick="openSheet('settings')">Setup</button>
+      </div>
+
+      <div class="status-strip">
+        <div class="status-pill">
+          <div class="label">Last Feed</div>
+          <div class="val" id="lastFeedAgo">—</div>
+        </div>
+        <div class="status-pill">
+          <div class="label">Last Diaper</div>
+          <div class="val" id="lastDiaperAgo">—</div>
+        </div>
+        <div class="status-pill">
+          <div class="label">Last Side</div>
+          <div class="val" id="lastSideBadge">—</div>
+        </div>
+      </div>
+
+      <div class="active-timers" id="activeTimers"></div>
+
+      <div class="section-title">Daily Essentials</div>
+      <div class="action-grid">
+        <button class="action-card primary-tint" onclick="openSheet('diaper')">
+          <div class="card-icon"><span class="material-symbols-rounded">baby_changing_station</span></div>
+          <div>
+            <h2>Diaper</h2>
+            <p>Wet, dirty, both, dry</p>
+          </div>
+        </button>
+
+        <button class="action-card primary-tint" onclick="openSheet('feeding')">
+          <div class="card-icon"><span class="material-symbols-rounded">water_drop</span></div>
+          <div>
+            <h2>Feeding</h2>
+            <p>Nurse, bottle (oz/mL), pump</p>
+          </div>
+        </button>
+
+        <button class="action-card primary-tint" onclick="openSheet('sleep')">
+          <div class="card-icon"><span class="material-symbols-rounded">bedtime</span></div>
+          <div>
+            <h2>Sleep</h2>
+            <p>Live timer or manual times</p>
+          </div>
+        </button>
+
+        <button class="action-card" onclick="openSheet('meds')">
+          <div class="card-icon"><span class="material-symbols-rounded">medication</span></div>
+          <div>
+            <h2>Meds & Drops</h2>
+            <p>Vitamin D, gas drops, dose</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="section-title">Health & Development</div>
+      <div class="action-grid">
+        <button class="action-card" onclick="openSheet('temp')">
+          <div class="card-icon"><span class="material-symbols-rounded">device_thermostat</span></div>
+          <div>
+            <h2>Temperature</h2>
+            <p>°F or °C + method</p>
+          </div>
+        </button>
+
+        <button class="action-card" onclick="openSheet('tummy')">
+          <div class="card-icon"><span class="material-symbols-rounded">toys</span></div>
+          <div>
+            <h2>Tummy Time</h2>
+            <p>Timer, minutes, milestones</p>
+          </div>
+        </button>
+
+        <button class="action-card" onclick="openSheet('growth')">
+          <div class="card-icon"><span class="material-symbols-rounded">straighten</span></div>
+          <div>
+            <h2>Growth</h2>
+            <p>Weight, length, head</p>
+          </div>
+        </button>
+
+        <button class="action-card" onclick="openSheet('note')">
+          <div class="card-icon"><span class="material-symbols-rounded">edit_note</span></div>
+          <div>
+            <h2>Quick Note</h2>
+            <p>Pediatrics Qs, observations</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TIMELINE -->
+    <section id="view-timeline" class="view">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:1.15rem;">Recent Activity</h2>
+        <button class="chip" style="padding:6px 12px;" onclick="syncFromSheet()">
+          <span class="material-symbols-rounded" style="font-size:18px;">refresh</span> Sync
+        </button>
+      </div>
+      <div id="timelineList"></div>
+    </section>
+
+    <!-- VIEW 3: SUMMARY -->
+    <section id="view-summary" class="view">
+      <h2 style="margin:0 0 4px; font-size:1.15rem;">Today's Totals</h2>
+      <p style="margin:0 0 14px; font-size:0.82rem; color:var(--md-sys-color-on-surface-variant);" id="summaryDateLabel"></p>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-log" onclick="switchView('log')">
+      <div class="nav-pill"><span class="material-symbols-rounded">add_circle</span></div>
+      <span>Log</span>
+    </button>
+    <button class="nav-item" id="nav-timeline" onclick="switchView('timeline')">
+      <div class="nav-pill"><span class="material-symbols-rounded">history</span></div>
+      <span>Timeline</span>
+    </button>
+    <button class="nav-item" id="nav-summary" onclick="switchView('summary')">
+      <div class="nav-pill"><span class="material-symbols-rounded">bar_chart</span></div>
+      <span>Summary</span>
+    </button>
+  </nav>
+
+  <!-- MODAL BOTTOM SHEET -->
+  <div class="sheet-backdrop" id="sheetBackdrop" onclick="closeSheetOnBg(event)">
+    <div class="bottom-sheet" id="sheetContent"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================
+    // STATE & LOCAL STORAGE
+    // =========================================================
+    const STORAGE_KEY = 'odessa_tracker_v1';
+    let state = {
+      scriptUrl: '',
+      caregiver: 'Miguel',
+      theme: 'light',
+      feedUnit: 'oz',
+      tempUnit: '°F',
+      entries: [],
+      pendingQueue: [],
+      activeTimers: {
+        feeding: null, // { start: ISO, side: 'Left' }
+        sleep: null,   // { start: ISO }
+        tummy: null    // { start: ISO }
+      }
+    };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) state = { ...state, ...saved, activeTimers: { ...state.activeTimers, ...(saved.activeTimers || {}) } };
+      } catch (e) {}
+      applyTheme();
+      setCaregiver(state.caregiver, false);
+      updateSyncUI();
+      renderAll();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('themeIcon').textContent = state.theme === 'dark' ? 'light_mode' : 'dark_mode';
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    }
+
+    function setCaregiver(name, notify = true) {
+      state.caregiver = name;
+      document.querySelectorAll('.caregiver-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById('cg-' + name);
+      if (activeBtn) activeBtn.classList.add('active');
+      saveState();
+      if (notify) showToast(`Logging as ${name}`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + viewName).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('nav-' + viewName).classList.add('active');
+      renderAll();
+    }
+
+    // =========================================================
+    // GOOGLE SHEETS SYNC (APPS SCRIPT)
+    // =========================================================
+    function updateSyncUI() {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncStatusText');
+      const banner = document.getElementById('setupBanner');
+
+      if (!state.scriptUrl) {
+        dot.className = 'sync-dot unconfigured';
+        txt.textContent = 'Setup Google Sheet';
+        banner.style.display = 'flex';
+      } else if (state.pendingQueue.length > 0) {
+        dot.className = 'sync-dot offline';
+        txt.textContent = `${state.pendingQueue.length} queued offline`;
+        banner.style.display = 'none';
+      } else {
+        dot.className = 'sync-dot';
+        txt.textContent = 'Synced with Drive';
+        banner.style.display = 'none';
+      }
+    }
+
+    async function logEntry(entryObj) {
+      const now = entryObj._customDate ? new Date(entryObj._customDate) : new Date();
+      const row = {
+        timestamp: now.toISOString(),
+        date: now.toLocaleDateString('en-US'),
+        time: now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }),
+        caregiver: state.caregiver,
+        category: entryObj.category || '',
+        subType: entryObj.subType || '',
+        side: entryObj.side || '',
+        value: entryObj.value !== undefined && entryObj.value !== null ? entryObj.value : '',
+        unit: entryObj.unit || '',
+        duration: entryObj.duration !== undefined && entryObj.duration !== null ? entryObj.duration : '',
+        notes: entryObj.notes || ''
+      };
+
+      state.entries.unshift(row);
+      if (state.entries.length > 200) state.entries.pop();
+      state.pendingQueue.push(row);
+      saveState();
+      renderAll();
+      closeSheet();
+      showToast(`Saved ${row.category}`);
+      await flushQueue();
+    }
+
+    async function flushQueue() {
+      if (!state.scriptUrl || state.pendingQueue.length === 0) {
+        updateSyncUI();
+        return;
+      }
+      const copy = [...state.pendingQueue];
+      const remaining = [];
+      for (const item of copy) {
+        try {
+          await fetch(state.scriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(item)
+          });
+        } catch (err) {
+          remaining.push(item);
+        }
+      }
+      state.pendingQueue = remaining;
+      saveState();
+      updateSyncUI();
+    }
+
+    async function syncFromSheet() {
+      if (!state.scriptUrl) {
+        openSheet('settings');
+        return;
+      }
+      await flushQueue();
+      try {
+        showToast('Syncing with Google Sheet...');
+        const res = await fetch(state.scriptUrl);
+        const data = await res.json();
+        if (Array.isArray(data.rows)) {
+          state.entries = data.rows.reverse();
+          saveState();
+          renderAll();
+          showToast('Synced!');
+        }
+      } catch (e) {
+        showToast('Saved locally (check connection)');
+      }
+    }
+
+    // =========================================================
+    // LIVE TIMERS
+    // =========================================================
+    function startTimer(type, meta = {}) {
+      state.activeTimers[type] = { start: new Date().toISOString(), ...meta };
+      saveState();
+      closeSheet();
+      renderTimers();
+      showToast(`Started ${type} timer`);
+    }
+
+    function stopTimer(type) {
+      const t = state.activeTimers[type];
+      if (!t) return;
+      const startMs = new Date(t.start).getTime();
+      const mins = Math.max(1, Math.round((Date.now() - startMs) / 60000));
+      state.activeTimers[type] = null;
+      saveState();
+      renderTimers();
+
+      if (type === 'feeding') {
+        logEntry({
+          category: 'Feeding',
+          subType: 'Breastfeeding',
+          side: t.side || 'Left',
+          duration: mins,
+          notes: `Started ${new Date(t.start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
+        });
+      } else if (type === 'sleep') {
+        const endStr = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        const startStr = new Date(t.start).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        logEntry({
+          category: 'Sleep',
+          subType: 'Timer',
+          duration: mins,
+          notes: `${startStr} – ${endStr}`
+        });
+      } else if (type === 'tummy') {
+        logEntry({
+          category: 'Tummy Time',
+          subType: 'Timer',
+          duration: mins
+        });
+      }
+    }
+
+    function formatElapsed(isoStart) {
+      const diff = Math.max(0, Math.floor((Date.now() - new Date(isoStart).getTime()) / 1000));
+      const h = Math.floor(diff / 3600);
+      const m = Math.floor((diff % 3600) / 60);
+      const s = diff % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    }
+
+    function renderTimers() {
+      const wrap = document.getElementById('activeTimers');
+      let html = '';
+      if (state.activeTimers.feeding) {
+        html += `
+          <div class="timer-banner">
+            <div class="timer-info">
+              <h3>Nursing (${state.activeTimers.feeding.side})</h3>
+              <p>${formatElapsed(state.activeTimers.feeding.start)}</p>
+            </div>
+            <button class="stop-btn" onclick="stopTimer('feeding')">
+              <span class="material-symbols-rounded">stop_circle</span> Finish
+            </button>
+          </div>`;
+      }
+      if (state.activeTimers.sleep) {
+        html += `
+          <div class="timer-banner">
+            <div class="timer-info">
+              <h3>Odessa Sleeping</h3>
+              <p>${formatElapsed(state.activeTimers.sleep.start)}</p>
+            </div>
+            <button class="stop-btn" onclick="stopTimer('sleep')">
+              <span class="material-symbols-rounded">wb_sunny</span> Wake Up
+            </button>
+          </div>`;
+      }
+      if (state.activeTimers.tummy) {
+        html += `
+          <div class="timer-banner">
+            <div class="timer-info">
+              <h3>Tummy Time</h3>
+              <p>${formatElapsed(state.activeTimers.tummy.start)}</p>
+            </div>
+            <button class="stop-btn" onclick="stopTimer('tummy')">
+              <span class="material-symbols-rounded">stop_circle</span> Done
+            </button>
+          </div>`;
+      }
+      wrap.innerHTML = html;
+    }
+
+    setInterval(renderTimers, 1000);
+
+    // =========================================================
+    // RENDER STATUS, TIMELINE & SUMMARY
+    // =========================================================
+    function timeAgo(iso) {
+      if (!iso) return '—';
+      const mins = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+      if (mins < 1) return 'Just now';
+      if (mins < 60) return `${mins}m ago`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${h}h ${m}m ago`;
+    }
+
+    function renderAll() {
+      renderTimers();
+      updateSyncUI();
+
+      // Status Strip
+      const lastFeed = state.entries.find(e => e.category === 'Feeding' && e.subType !== 'Pumping');
+      const lastDiaper = state.entries.find(e => e.category === 'Diaper');
+      const lastNurse = state.entries.find(e => e.category === 'Feeding' && e.subType === 'Breastfeeding' && e.side);
+
+      document.getElementById('lastFeedAgo').textContent = lastFeed ? timeAgo(lastFeed.timestamp) : '—';
+      document.getElementById('lastDiaperAgo').textContent = lastDiaper ? timeAgo(lastDiaper.timestamp) : '—';
+      document.getElementById('lastSideBadge').textContent = lastNurse ? lastNurse.side : '—';
+
+      // Timeline
+      const tl = document.getElementById('timelineList');
+      if (state.entries.length === 0) {
+        tl.innerHTML = `<div class="list-card"><div class="list-sub">No entries logged yet. Tap any card on the Log tab to record Odessa's first entry.</div></div>`;
+      } else {
+        const iconMap = {
+          'Diaper': 'baby_changing_station',
+          'Feeding': 'water_drop',
+          'Sleep': 'bedtime',
+          'Meds': 'medication',
+          'Temperature': 'device_thermostat',
+          'Tummy Time': 'toys',
+          'Growth': 'straighten',
+          'Note': 'edit_note'
+        };
+        tl.innerHTML = state.entries.slice(0, 50).map(e => {
+          const parts = [e.subType, e.side, e.value ? `${e.value} ${e.unit}`.trim() : '', e.duration ? `${e.duration} min` : ''].filter(Boolean);
+          return `
+            <div class="list-card">
+              <div class="list-left">
+                <div class="list-badge"><span class="material-symbols-rounded">${iconMap[e.category] || 'event_note'}</span></div>
+                <div>
+                  <div class="list-title">${e.category}${parts.length ? ' · ' + parts.join(' · ') : ''}</div>
+                  ${e.notes ? `<div class="list-sub">${escapeHtml(e.notes)}</div>` : ''}
+                </div>
+              </div>
+              <div class="list-time">
+                <div>${e.time || ''}</div>
+                <div style="font-size:0.7rem;">${e.date || ''}</div>
+                <span class="who-tag">${e.caregiver || ''}</span>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      // Today's Summary
+      const todayStr = new Date().toLocaleDateString('en-US');
+      document.getElementById('summaryDateLabel').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      const todays = state.entries.filter(e => e.date === todayStr);
+
+      const diapers = todays.filter(e => e.category === 'Diaper').length;
+      const wetCount = todays.filter(e => e.category === 'Diaper' && (e.subType === 'Wet' || e.subType === 'Both')).length;
+      const dirtyCount = todays.filter(e => e.category === 'Diaper' && (e.subType === 'Dirty' || e.subType === 'Both')).length;
+
+      let bottleOz = 0;
+      todays.filter(e => e.category === 'Feeding' && e.subType === 'Bottle').forEach(e => {
+        const v = parseFloat(e.value) || 0;
+        bottleOz += (e.unit === 'mL') ? (v / 29.5735) : v;
+      });
+
+      const nurseMins = todays.filter(e => e.category === 'Feeding' && e.subType === 'Breastfeeding').reduce((a, b) => a + (parseFloat(b.duration) || 0), 0);
+      const sleepMins = todays.filter(e => e.category === 'Sleep').reduce((a, b) => a + (parseFloat(b.duration) || 0), 0);
+      const tummyMins = todays.filter(e => e.category === 'Tummy Time').reduce((a, b) => a + (parseFloat(b.duration) || 0), 0);
+
+      document.getElementById('summaryGrid').innerHTML = `
+        <div class="stat-box">
+          <div class="num">${diapers}</div>
+          <div class="lbl">Diapers (${wetCount} wet / ${dirtyCount} dirty)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">${bottleOz.toFixed(1)} oz</div>
+          <div class="lbl">Bottle Volume (${Math.round(bottleOz * 29.5735)} mL)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">${nurseMins} min</div>
+          <div class="lbl">Nursing Duration</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">${(sleepMins / 60).toFixed(1)} hrs</div>
+          <div class="lbl">Total Sleep (${sleepMins} min)</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">${tummyMins} min</div>
+          <div class="lbl">Tummy Time</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">${todays.length}</div>
+          <div class="lbl">Total Logs Today</div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // =========================================================
+    // BOTTOM SHEETS FOR EACH CATEGORY
+    // =========================================================
+    let modalState = {};
+
+    function closeSheetOnBg(e) {
+      if (e.target.id === 'sheetBackdrop') closeSheet();
+    }
+
+    function closeSheet() {
+      document.getElementById('sheetBackdrop').classList.remove('open');
+    }
+
+    function selectChip(group, val, btn) {
+      modalState[group] = val;
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function toLocalInputValue(dateObj) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+    }
+
+    function openSheet(type) {
+      const sheet = document.getElementById('sheetContent');
+      modalState = {};
+
+      if (type === 'diaper') {
+        modalState.subType = 'Wet';
+        modalState.detail = '';
+        sheet.innerHTML = `
+          <div class="sheet-handle"></div>
+          <div class="sheet-header"><h2>Log Diaper Change</h2><button class="icon-btn" onclick="closeSheet()"><span class="material-symbols-rounded">close</span></button></div>
+          <label class="field-label">Type</label>
+          <div class="chip-row">
+            <button class="chip selected" onclick="selectChip('subType','Wet',this)">💧 Wet</button>
+            <button class="chip" onclick="selectChip('subType','Dirty',this)">💩 Dirty</button>
+            <button class="chip" onclick="selectChip('subType','Both',this)">💧💩 Both</button>
+            <button class="chip" onclick="selectChip('subType','Dry',this)">✨ Dry</button>
+          </div>
+          <label class="field-label">Color / Details (Optional)</label>
+          <div class="chip-row">
+            <button class="chip" onclick="selectChip('detail','Yellow/Seedy',this)">Yellow / Seedy</button>
+            <button class="chip" onclick="selectChip('detail','Green',this)">Green</button>
+            <button class="chip" onclick="selectChip('detail','Meconium/Dark',this)">Dark</button>
+            <button class="chip" onclick="selectChip('detail','Blowout',this)">Blowout</button>
+            <button class="chip" onclick="selectChip('detail','Diaper Rash',this)">Rash</button>
+          </div>
+          <label class="field-label">Notes</label>
+          <input type="text" id="diaperNotes" placeholder="Optional note..." />
+          <button class="primary-cta" onclick="submitDiaper()">Save Diaper</button>
+        `;
+      }
+
+      if (type === 'feeding') {
+        modalState.feedTab = 'bottle';
+        modalState.bottleType = 'Breastmilk';
+        modalState.nurseSide = 'Left';
+        modalState.pumpSide = 'Both';
+        sheet.innerHTML = `
+          <div class="sheet-handle"></div>
+          <div class="sheet-header"><h2>Log Feeding</h2><button class="icon-btn" onclick="closeSheet()"><span class="material-symbols-rounded">close</span></button></div>
+          <div class="tab-pills">
+            <button class="tab-pill active" id="ftab-bottle" onclick="switchFeedTab('bottle')">Bottle</button>
+            <button class="tab-pill" id="ftab-nurse" onclick="switchFeedTab('nurse')">Nursing</button>
+            <button class="tab-pill" id="ftab-pump" onclick="switchFeedTab('pump')">Pumping</button>
+          </div>
+
+          <div id="feed-bottle-pane">
+            <label class="field-label">Milk Type</label>
+            <div class="chip-row">
+              <button class="chip selected" onclick="selectChip('bottleType','Breastmilk',this)">Breastmilk</button>
+              <button class="chip" onclick="selectChip('bottleType','Formula',this)">Formula</button>
+            </div>
+            <label class="field-label">Amount & Unit</label>
+            <div class="input-row">
+              <input type="number" step="0.25" id="bottleVal" placeholder="e.g. 3.0" />
+              <div class="unit-switch">
+                <button class="unit-btn ${state.feedUnit === 'oz' ? 'active' : ''}" id="funit-oz" onclick="setFeedUnit('oz')">oz</button>
+                <button class="unit-btn ${state.feedUnit === 'mL' ? 'active' : ''}" id="funit-ml" onclick="setFeedUnit('mL')">mL</button>
+              </div>
+            </div>
+            <div class="chip-row" style="margin-top:10px;" id="bottlePresets"></div>
+            <label class="field-label">Notes</label>
+            <input type="text" id="bottleNotes" placeholder="Optional note..." />
+            <button class="primary-cta" onclick="submitBottle()">Save Bottle Feed</button>
+          </div>
+
+          <div id="feed-nurse-pane" style="display:none;">
+            <label class="field-label">Side</label>
+            <div class="chip-row">
+              <button class="chip selected" onclick="selectChip('nurseSide','Left',this)">Left</button>
+              <button class="chip" onclick="selectChip('nurseSide','Right',this)">Right</button>
+              <button class="chip" onclick="selectChip('nurseSide','Both',this)">Both</button>
+            </div>
+            <button class="primary-cta" onclick="startTimer('feeding', { side: modalState.nurseSide })">
+              <span class="material-symbols-rounded">play_arrow</span> Start Live Nursing Timer
+            </button>
+            <label class="field-label" style="margin-top:18px;">Or Log Manual Duration (minutes)</label>
+            <div class="input-row">
+              <input type="number" id="nurseManualMin" placeholder="e.g. 15" />
+              <button class="chip" style="white-space:nowrap;" onclick="submitManualNurse()">Log Minutes</button>
+            </div>
+          </div>
+
+          <div id="feed-pump-pane" style="display:none;">
+            <label class="field-label">Side</label>
+            <div class="chip-row">
+              <button class="chip selected" onclick="selectChip('pumpSide','Both',this)">Both</button>
+              <button class="chip" onclick="selectChip('pumpSide','Left',this)">Left</button>
+              <button class="chip" onclick="selectChip('pumpSide','Right',this)">Right</button>
+            </div>
+            <label class="field-label">Total Volume (${state.feedUnit})</label>
+            <div class="input-row">
+              <input type="number" step="0.25" id="pumpVal" placeholder="e.g. 4.0" />
+              <div class="unit-switch">
+                <button class="unit-btn ${state.feedUnit === 'oz' ? 'active' : ''}" onclick="setFeedUnit('oz')">oz</button>
+                <button class="unit-btn ${state.feedUnit === 'mL' ? 'active' : ''}" onclick="setFeedUnit('mL')">mL</button>
+              </div>
+            </div>
+            <label class="field-label">Duration (minutes, optional)</label>
+            <input type="number" id="pumpMin" placeholder="e.g. 20" />
+            <button class="primary-cta" onclick="submitPump()">Save Pumping Session</button>
+          </div>
+        `;
+        renderBottlePresets();
+      }
+
+      if (type === 'sleep') {
+        const now = new Date();
+        const oneHrAgo = new Date(now.getTime() - 60 * 60000);
+        sheet.innerHTML = `
+          <div class="sheet-handle"></div>
+          <div class="sheet-header"><h2>Log Sleep</h2><button class="icon-btn" onclick="closeSheet()"><span class="material-symbols-rounded">close</span></button></div>
+          <div class="tab-pills">
+            <button class="tab-pill active" id="stab-timer" onclick="switchSleepTab('timer')">Live Timer</button>
+            <button class="tab-pill" id="stab-manual" onclick="switchSleepTab('manual')">Manual Start / Stop</button>
+          </div>
+
+          <div id="sleep-timer-pane">
+            <p style="font-size:0.9rem; color:var(--md-sys-color-on-surface-variant);">Start a live timer now and tap <strong>Wake Up</strong> on the home screen when Odessa wakes.</p>
+            <button class="primary-cta" onclick="startTimer('sleep')">
+              <span class="material-symbols-rounded">bedtime</span> Start Sleep Timer Now
+            </button>
+          </div>
+
+          <div id="sleep-manual-pane" style="display:none;">
+            <label class="field-label">Fell Asleep (Start Time)</label>
+            <input type="datetime-local" id="sleepStartInput" value="${toLocalInputValue(oneHrAgo)}" />
+            <label class="field-label">Woke Up (Stop Time)</label>
+            <input type="datetime-local" id="sleepEndInput" value="${toLocalInputValue(now)}" />
+            <label class="field-label">Notes (Optional)</label>
+            <input type="text" id="sleepNotes" placeholder="e.g. Bassinet nap, contact nap..." />
+            <button class="primary-cta" onclick="submitManualSleep()">Save Sleep Entry</button>
+          </div>
+        `;
+      }
+
+      if (type === 'meds') {
+        modalState.medName = 'Vitamin D Drops';
+        sheet.innerHTML = `
+          <div class="sheet-handle"></div>
+          <div class="sheet-header"><h2>Meds & Supplements</h2><button class="icon-btn" onclick="closeSheet()"><span class="material-symbols-rounded">close</span></button></div>
+          <label class="field-label">Quick Select</label>
+          <div class="chip-row">
+            <button class="chip selected" onclick="selectChip('medName','Vitamin D Drops',this)">Vitamin D Drops</button>
+            <button class="chip" onclick="selectChip('medName','Gas Drops (Simethicone)',this)">Gas Drops</button>
+            <button class="chip" onclick="selectChip('medName','Gripe Water',this)">Gripe Water</button>
+            <button class="chip" onclick="selectChip('medName','Infant Tylenol',this)">Infant Tylenol</button>
+          </div>
+          <label class="field-label">Or Custom Medication Name</label>
+          <input type="text" id="customMedName" placeholder="Leave blank to use selected chip" />
+          <label class="field-label">Dose / Amount</label>
+          <input type="text" id="medDose" placeholder="e.g. 1 drop, 0.3 mL..." />
+          <button class="primary-cta" onclick="submitMeds()">Save Medication</button>
+        `;
+      }
+
+      if (type === 'temp') {
+        modalState.tempMethod = 'Rectal';
+        sheet.innerHTML = `
+          <div class="sheet-handle"></div>
+          <div class="sheet-header"><h2>Log Temperature</h2><button class="icon-btn" onclick="closeSheet()"><span class="material-symbols-rounded">close</span></button></div>
+          <label class="field-label">Reading & Scale</label>
+          <div class="input-row">
+            <input type="number" step="0.1" id="tempVal" placeholder="${state.tempUnit === '°F' ? '98.6' : '37.0'}" />
+            <div class="unit-switch">
+              <button class="unit-btn ${state.tempUnit === '°F' ? 'active' : ''}" id="tunit-f" onclick="setTempUnit('°F')">°F</button>
+              <button class="unit-btn ${state.tempUnit === '°C' ? 'active' : ''}" id="tunit-c" onclick="setTempUnit('°C')">°C</button>
+            </div>
+          </div>
+          <label class="field-label">Method</label>
+          <div class="chip-row">
+            <button class="chip selected" onclick="selectChip('tempMethod','Rectal',this)">Rectal</button>
+            <button class="chip" onclick="selectChip('tempMethod','Axillary (Armpit)',this)">Axillary</button>
+            <button class="chip" onclick="selectChip('tempMethod','Temporal (Forehead)',this)">Temporal</button>
+          </div>
+          <button class="primary-cta" onclick="submitTemp()">Save Temperature</button>
+        `;
+      }
+
+      if (type === 'tummy') {
+        sheet.innerHTML = `
+          <div class="sheet-handle"></div>
+          <div class="sheet-header"><h2>Tummy Time & Milestones</h2><button class="icon-btn" onclick="closeSheet()"><span class="material-symbols-rounded">close</span></button></div>
+          <button class="primary-cta" onclick="startTimer('tummy')">
+            <span class="material-symbols-rounded">play_arrow</span> Start Tummy Time Timer
+          </button>
+          <label class="field-label" style="margin-top:18px;">Or Enter Minutes Manually</label>
+          <input type="number" id="tummyManualMin" placeholder="e.g. 10" />
+          <label class="field-label">Milestone / Observation Note</label>
+          <input type="text" id="tummyNotes" placeholder="e.g. Lifted head cleanly, first smile..." />
+          <button class="secondary-cta" onclick="submitManualTummy()">Save Tummy Time / Milestone</button>
+        `;
+      }
+
+      if (type === 'growth') {
+        sheet.innerHTML = `
+          <div class="sheet-handle"></div>
+          <div class="sheet-header"><h2>Log Growth</h2><button class="icon-btn" onclick="closeSheet()"><span class="material-symbols-rounded">close</span></button></div>
+          <label class="field-label">Weight (lbs & oz)</label>
+          <div class="input-row">
+            <input type="number" id="growLbs" placeholder="lbs (e.g. 8)" />
+            <input type="number" step="0.1" id="growOz" placeholder="oz (e.g. 6)" />
+          </div>
+          <label class="field-label">Length (inches, optional)</label>
+          <input type="number" step="0.1" id="growLen" placeholder="e.g. 20.5" />
+          <label class="field-label">Head Circumference (inches, optional)</label>
+          <input type="number" step="0.1" id="growHead" placeholder="e.g. 14.0" />
+          <button class="primary-cta" onclick="submitGrowth()">Save Measurements</button>
+        `;
+      }
+
+      if (type === 'note') {
+        sheet.innerHTML = `
+          <div class="sheet-handle"></div>
+          <div class="sheet-header"><h2>Quick Note</h2><button class="icon-btn" onclick="closeSheet()"><span class="material-symbols-rounded">close</span></button></div>
+          <label class="field-label">Observation or Pediatrician Question</label>
+          <textarea rows="3" id="quickNoteText" placeholder="Write anything to remember..."></textarea>
+          <button class="primary-cta" onclick="submitNote()">Save Note</button>
+        `;
+      }
+
+      if (type === 'settings') {
+        sheet.innerHTML = `
+          <div class="sheet-handle"></div>
+          <div class="sheet-header"><h2>Google Sheet Connection</h2><button class="icon-btn" onclick="closeSheet()"><span class="material-symbols-rounded">close</span></button></div>
+          <p style="font-size:0.85rem; color:var(--md-sys-color-on-surface-variant); margin-top:0;">
+            Paste your deployed Google Apps Script Web App URL below. Once saved, it stays stored in your browser.
+          </p>
+          <label class="field-label">Apps Script Web App URL</label>
+          <input type="text" id="scriptUrlInput" value="${escapeHtml(state.scriptUrl)}" placeholder="https://script.google.com/macros/s/.../exec" />
+          <button class="primary-cta" onclick="saveSettings()">Save & Test Sync</button>
+          <button class="secondary-cta" onclick="exportLocalCsv()">Download Backup CSV</button>
+        `;
+      }
+
+      document.getElementById('sheetBackdrop').classList.add('open');
+    }
+
+    // Sheet Helpers & Submitters
+    function switchFeedTab(tab) {
+      ['bottle', 'nurse', 'pump'].forEach(t => {
+        document.getElementById('ftab-' + t).classList.toggle('active', t === tab);
+        document.getElementById('feed-' + t + '-pane').style.display = t === tab ? 'block' : 'none';
+      });
+    }
+
+    function setFeedUnit(u) {
+      state.feedUnit = u;
+      saveState();
+      document.querySelectorAll('#funit-oz, #funit-ml').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById(u === 'oz' ? 'funit-oz' : 'funit-ml');
+      if (btn) btn.classList.add('active');
+      renderBottlePresets();
+    }
+
+    function renderBottlePresets() {
+      const box = document.getElementById('bottlePresets');
+      if (!box) return;
+      const presets = state.feedUnit === 'oz' ? [1.5, 2, 2.5, 3, 4, 5] : [30, 45, 60, 90, 120, 150];
+      box.innerHTML = presets.map(v => `<button class="chip" onclick="document.getElementById('bottleVal').value=${v}">${v} ${state.feedUnit}</button>`).join('');
+    }
+
+    function setTempUnit(u) {
+      state.tempUnit = u;
+      saveState();
+      document.getElementById('tunit-f').classList.toggle('active', u === '°F');
+      document.getElementById('tunit-c').classList.toggle('active', u === '°C');
+      document.getElementById('tempVal').placeholder = u === '°F' ? '98.6' : '37.0';
+    }
+
+    function switchSleepTab(tab) {
+      document.getElementById('stab-timer').classList.toggle('active', tab === 'timer');
+      document.getElementById('stab-manual').classList.toggle('active', tab === 'manual');
+      document.getElementById('sleep-timer-pane').style.display = tab === 'timer' ? 'block' : 'none';
+      document.getElementById('sleep-manual-pane').style.display = tab === 'manual' ? 'block' : 'none';
+    }
+
+    function submitDiaper() {
+      const extra = document.getElementById('diaperNotes').value.trim();
+      const notes = [modalState.detail, extra].filter(Boolean).join(' — ');
+      logEntry({ category: 'Diaper', subType: modalState.subType, notes });
+    }
+
+    function submitBottle() {
+      const val = parseFloat(document.getElementById('bottleVal').value);
+      if (!val || val <= 0) return showToast('Enter a bottle amount');
+      const notes = document.getElementById('bottleNotes').value.trim();
+      logEntry({ category: 'Feeding', subType: 'Bottle', side: modalState.bottleType, value: val, unit: state.feedUnit, notes });
+    }
+
+    function submitManualNurse() {
+      const mins = parseInt(document.getElementById('nurseManualMin').value, 10);
+      if (!mins || mins <= 0) return showToast('Enter minutes');
+      logEntry({ category: 'Feeding', subType: 'Breastfeeding', side: modalState.nurseSide, duration: mins });
+    }
+
+    function submitPump() {
+      const val = parseFloat(document.getElementById('pumpVal').value);
+      if (!val || val <= 0) return showToast('Enter pumped volume');
+      const mins = parseInt(document.getElementById('pumpMin').value, 10) || '';
+      logEntry({ category: 'Feeding', subType: 'Pumping', side: modalState.pumpSide, value: val, unit: state.feedUnit, duration: mins });
+    }
+
+    function submitManualSleep() {
+      const sVal = document.getElementById('sleepStartInput').value;
+      const eVal = document.getElementById('sleepEndInput').value;
+      if (!sVal || !eVal) return showToast('Select start and stop times');
+      const startD = new Date(sVal);
+      const endD = new Date(eVal);
+      const mins = Math.round((endD - startD) / 60000);
+      if (mins <= 0) return showToast('Wake time must be after sleep time');
+      const startStr = startD.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      const endStr = endD.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      const extra = document.getElementById('sleepNotes').value.trim();
+      const notes = [`${startStr} – ${endStr}`, extra].filter(Boolean).join(' · ');
+      logEntry({ category: 'Sleep', subType: 'Manual', duration: mins, notes, _customDate: endD.toISOString() });
+    }
+
+    function submitMeds() {
+      const custom = document.getElementById('customMedName').value.trim();
+      const name = custom || modalState.medName;
+      const dose = document.getElementById('medDose').value.trim();
+      logEntry({ category: 'Meds', subType: name, notes: dose });
+    }
+
+    function submitTemp() {
+      const val = parseFloat(document.getElementById('tempVal').value);
+      if (!val) return showToast('Enter a temperature');
+      logEntry({ category: 'Temperature', subType: modalState.tempMethod, value: val, unit: state.tempUnit });
+    }
+
+    function submitManualTummy() {
+      const mins = parseInt(document.getElementById('tummyManualMin').value, 10) || '';
+      const notes = document.getElementById('tummyNotes').value.trim();
+      if (!mins && !notes) return showToast('Enter minutes or a milestone');
+      logEntry({ category: 'Tummy Time', subType: 'Manual', duration: mins, notes });
+    }
+
+    function submitGrowth() {
+      const lbs = parseFloat(document.getElementById('growLbs').value) || 0;
+      const oz = parseFloat(document.getElementById('growOz').value) || 0;
+      const len = document.getElementById('growLen').value.trim();
+      const head = document.getElementById('growHead').value.trim();
+      const parts = [];
+      if (lbs || oz) parts.push(`${lbs} lb ${oz} oz`);
+      if (len) parts.push(`Length: ${len} in`);
+      if (head) parts.push(`Head: ${head} in`);
+      if (!parts.length) return showToast('Enter at least one measurement');
+      logEntry({ category: 'Growth', subType: 'Checkup', value: lbs ? (lbs + oz / 16).toFixed(2) : '', unit: lbs ? 'lbs' : '', notes: parts.join(' · ') });
+    }
+
+    function submitNote() {
+      const txt = document.getElementById('quickNoteText').value.trim();
+      if (!txt) return showToast('Write a note first');
+      logEntry({ category: 'Note', subType: 'General', notes: txt });
+    }
+
+    async function saveSettings() {
+      state.scriptUrl = document.getElementById('scriptUrlInput').value.trim();
+      saveState();
+      closeSheet();
+      await syncFromSheet();
+    }
+
+    function exportLocalCsv() {
+      const headers = ['Timestamp','Date','Time','Caregiver','Category','Sub-Type','Side','Value','Unit','Duration (min)','Notes'];
+      const rows = state.entries.map(e => [e.timestamp, e.date, e.time, e.caregiver, e.category, e.subType, e.side, e.value, e.unit, e.duration, e.notes].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+      const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'odessa_tracker_backup.csv';
+      a.click();
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
